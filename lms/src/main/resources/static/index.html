@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Library Management System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <h2>LMS</h2>
+        <ul>
+            <li class="active">Manage Books</li>
+            <li>Manage Members</li>
+            <li>Issue / Return</li>
+        </ul>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <header>
+            <h1>Manage Books</h1>
+        </header>
+
+        <div class="container">
+            <!-- Add Book Form -->
+            <div class="card form-card">
+                <h3>➕ Add / Update Book</h3>
+                <form id="addBookForm">
+                    <label>Book Title *</label>
+                    <input type="text" id="title" placeholder="e.g., Python Programming" required>
+                    
+                    <label>Author *</label>
+                    <input type="text" id="author" placeholder="e.g., Guido van Rossum" required>
+                    
+                    <label>ISBN *</label>
+                    <input type="text" id="isbn" placeholder="e.g., 978-1-59271-161-1" required>
+                    
+                    <label>Category</label>
+                    <input type="text" id="category" placeholder="e.g., Programming">
+                    
+                    <label>Total Copies *</label>
+                    <input type="number" id="totalCopies" placeholder="e.g., 5" required>
+                    
+                    <div class="button-group">
+                        <button type="submit" class="btn-save">💾 Save Book</button>
+                        <button type="reset" class="btn-clear">🔄 Clear Form</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Books Table -->
+            <div class="card table-card">
+                <h3>📚 Books Inventory</h3>
+                <div class="search-bar">
+                    <input type="text" id="searchInput" placeholder="Search by title or author..." onkeyup="searchBooks()">
+                </div>
+                <table id="booksTable">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Title</th>
+                            <th>Author</th>
+                            <th>Category</th>
+                            <th>Total</th>
+                            <th>Available</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Data will be populated by JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
